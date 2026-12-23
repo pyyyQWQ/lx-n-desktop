@@ -23,6 +23,7 @@ dd
         span {{ $t('setting__update_latest') }}
       .p(v-else-if="versionInfo.isUnknown")
         span {{ $t('setting__update_unknown_tip') }}
+        span.hover.underline(:aria-label="$t('setting__click_open')" @click="openUrl('https://github.com/pyyyQWQ/lx-n-desktop/releases')")  GitHub Releases
       .p(v-else-if="versionInfo.status != 'downloading'")
         span {{ $t('setting__update_new_version') }}
       .p
@@ -37,6 +38,7 @@ import { versionInfo } from '@renderer/store'
 import { dateFormat, sizeFormate } from '@common/utils/common'
 // import { openDirInExplorer, selectDir } from '@renderer/utils'
 import { openDevTools } from '@renderer/utils/ipc'
+import { openUrl } from '@common/utils/electron'
 import { useI18n } from '@renderer/plugins/i18n'
 import { appSetting, updateSetting } from '@renderer/store/setting'
 
@@ -85,6 +87,7 @@ export default {
       versionInfo,
       downloadProgress,
       handleOpenDevTools,
+      openUrl,
       handleCheckUpdate,
       showUpdateModal,
       appSetting,

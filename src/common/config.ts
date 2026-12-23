@@ -77,13 +77,18 @@ export const LX_N_ISSUES = `${LX_N_HOMEPAGE}/issues`
 export const updateFeedEnabled = true
 
 /**
- * 更新源地址清单（仅保留 github 源站 raw.githubusercontent.com）。
+ * 更新源地址清单（多 GitHub 入口回退，应对 GitHub 半墙状态）。
  * 刻意不加入 jsdelivr 等 CDN：这些 CDN 可能缓存旧的原版内容（如 2.12.6），
- * 会导致无法访问 GitHub 的用户被错误提示为原版版本。宁可获取失败，也不显示原版信息。
+ * 1. api.github.com Releases/latest：与发版动作同步，tag_name 即最新版本号。
+ * 2. raw.githubusercontent.com publish/version.json：保留原有直接清单。
+ * 3. api.github.com tags：第三个入口，提高偶发连通窗口的命中率。
+ * 会导致无法访问 GitHub 的用户被错误提示为原版版本。各入口返回内容统一经 updateVersion.ts 归一化并校验主版本归属。
  * 供 src/renderer/utils/update.js 使用；独立成纯函数以便测试断言。
  */
 export const getUpdateFeedAddress = () => [
+  [`https://api.github.com/repos/${LX_N_REPO_OWNER}/${LX_N_REPO_NAME}/releases/latest`, 'github_release'],
   [`https://raw.githubusercontent.com/${LX_N_REPO_OWNER}/${LX_N_REPO_NAME}/${LX_N_REPO_BRANCH}/publish/version.json`, 'direct'],
+  [`https://api.github.com/repos/${LX_N_REPO_OWNER}/${LX_N_REPO_NAME}/tags`, 'github_tags'],
 ]
 
 export const navigationUrlWhiteList: RegExp[] = [

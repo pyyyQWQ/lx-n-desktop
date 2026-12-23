@@ -643,7 +643,7 @@
   "setting__update_show_change_log": "更新版本後的首次啟動時顯示更新日誌",
   "setting__update_try_auto_update": "發現新版本時嘗試自動下載更新",
   "setting__update_unknown": "未知",
-  "setting__update_unknown_tip": "❓ 獲取最新版本資訊失敗，建議在「關於」頁面開啟項目發布位址查看目前版本是否最新",
+  "setting__update_unknown_tip": "❓ 獲取最新版本資訊失敗（GitHub 網路不穩定），可手動開啟發布頁檢視：",
   "setting_download_save_group_list_name": "將檔案儲存到以對應清單命名的子目錄中",
   "setting_sync_status_enabled": "已連線",
   "song_list": "歌單",
