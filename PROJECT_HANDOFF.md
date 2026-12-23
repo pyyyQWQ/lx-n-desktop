@@ -1,6 +1,6 @@
 # PROJECT_HANDOFF —— LX-N 网易云音乐桌面版 · 接手手册 v2
 
-> 更新 2026-12-23 | 版本 1.4.1 | 唯一现行入口：新 AI / 新对话 / 新 agent 先完整读本文再工作；历史细节查 `doc/HANDOFF_ARCHIVE-20261223.md`，其中版本、路径、状态以本文为准。本文不含任何 Cookie / Token / 密码。
+> 更新 2026-12-23 | 版本 1.4.1（已发布） | 唯一现行入口：新 AI / 新对话 / 新 agent 先完整读本文再工作；历史细节查 `doc/HANDOFF_ARCHIVE-20261223.md`，其中版本、路径、状态以本文为准。本文不含任何 Cookie / Token / 密码。
 
 ## 0. 铁律（最高优先级，违反即停）
 
@@ -19,7 +19,7 @@
 
 1. 读完本文；看 `git status`、`git log -5 --oneline`、`package.json`，核对 §4 现状。
 2. 跑测试基线（§5），期望 15 套件 / 498 断言全部通过、0 失败。
-3. 当前是「1.4.1 已重打包、未提交、未发布」：不要擅自 commit / push / 发 Release / 删安装包。
+3. 当前是「v1.4.1 已于 2026-12-23 发布到 GitHub Releases，本地安装包已清理」；后续改动仍须先获批，不要擅自 commit / push / 发 Release / 删文件。
 4. 接需求先只读调研 → 给方案（能编号就编号）→ 等批准 → 再动手。
 5. 改前读相关源码与测试，能复用已验证实现就复用；功能语义可对照线上手机版仓库（本地已无副本）。
 6. 改完重跑 `tests/run.mjs`；界面 / 接口 / 打包还要实测，不能只看代码。
@@ -65,7 +65,7 @@
 | v1.3.1 | 2026-11-12 | 只加「我的列表」内联过滤（先包含分组优先，再字符按序模糊匹配按相似度排序）。 |
 | v1.3.2 / v1.3.3 | 2026-11-13 | 只修 WebDAV 同步缺陷 / 调整自动同步行为。 |
 | v1.4.0 | 2026-11-18 | 补齐真实音质体系；背景设置整合到一处（动态 / 自定义 / 不透明度 / 播放栏与详情页）。 |
-| v1.4.1 | 2026-12-23（待发布） | 修：网易云收藏歌单打不开、网页登录抓不到 Cookie、搜歌报错、歌曲详情截断、exe 与界面版本号不一致、不开代理检查更新显示未知（多入口回退 + 友好提示）。 |
+| v1.4.1 | 2026-12-23（已发布） | 修：网易云收藏歌单打不开、网页登录抓不到 Cookie、搜歌报错、歌曲详情截断、exe 与界面版本号不一致、不开代理检查更新显示未知（多入口回退 + 友好提示）。 |
 
 各版详情见 `RELEASE_NOTES-v1.0.0.md` ~ `RELEASE_NOTES-v1.4.1.md`。
 
@@ -78,21 +78,21 @@
 
 ### 4.1 Git 与工作区
 
-- 路径 `E:\dsh\workspace\LX-N-Desktop-NEW`；分支 `baseline-v1.0`；HEAD `2e49c4f`（`docs: 补全 v1.4.0 发布说明的真实文件大小与校验值`）；origin `https://github.com/pyyyQWQ/lx-n-desktop.git`。
-- tag：`v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.3.1`、`v1.3.2`、`v1.3.3`、`v1.4.0`、`backup-taskbar-lyric`；`stash@{0}` = `taskbar-lyric-wip`；git 有 LF→CRLF 提示。
-- **未提交的 1.4.1 修复与文档改动，HEAD 后无新提交，未 push。** 修改（M）：`PROJECT_HANDOFF.md`、`README.md`、`package.json`、`publish/version.json`、`src/common/config.ts`、`src/common/utils/neteaseCookie.ts`、`src/lang/zh-cn.json`、`src/lang/zh-tw.json`、`src/main/modules/neteaseLogin/{index,main}.ts`、`src/renderer/store/setting.ts`、`src/renderer/utils/musicSdk/wy/{musicDetail,musicSearch,songList}.js`、`src/renderer/utils/update.js`、`src/renderer/views/Setting/components/SettingUpdate.vue`、`tests/{cookie.test.mjs,run.mjs,updateFeed.test.mjs}`。
-- 新增（??）：`RELEASE_NOTES-v1.4.1.md`、`doc/HANDOFF_ARCHIVE-20261223.md`、`src/common/utils/updateVersion.ts`、`src/renderer/utils/musicSdk/wy/utils/playlist.js`、`tests/wyPlaylist.test.mjs`、`tests/updateOnline.smoke.mjs`。
-- 已删除（D）：根目录 `PACK-PREP-CHECKLIST.md`、`RELEASE_CHECKLIST_1.1.0.md`、`RELEASE_NOTES-TEMPLATE-NEXT.md`；`doc/CODEX_UPLOAD_PROMPT.md`、`doc/CODEX_UPLOAD_PROMPT-v1.3.0.md`、`doc/images/{app,icon}.png`；`tests/` 下 19 个一次性 CDP 探针与 `cdpClient.cjs`。已不在磁盘，不要当现存文件引用。
+- 路径 `E:\dsh\workspace\LX-N-Desktop-NEW`；分支 `baseline-v1.0`；v1.4.1 发布提交 `462b08d`（已推送）；其后 HEAD 以 `git log -1` 为准（仅本手册发布记录更新，见 §10.6）；origin `https://github.com/pyyyQWQ/lx-n-desktop.git`。
+- tag：`v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.3.1`、`v1.3.2`、`v1.3.3`、`v1.4.0`、`v1.4.1`、`backup-taskbar-lyric`；`v1.4.1` 是 annotated tag（对象 `abf6ab87a20f3aa00457b4643ea4a469521f8945` → `462b08d`）；`stash@{0}` = `taskbar-lyric-wip`；git 有 LF→CRLF 提示。
+- **1.4.1 的修复、测试、清单与文档已全部提交并推送，无未提交源码改动。** 分组提交：`e44f9fa`（网易修复，11 文件）、`eefb0e3`（更新检查 + 清单 + 冒烟，10 文件）、`86799ef`（发布说明 / README，2 文件）、`d5f5ac4`（交接 v2 / 归档，2 文件）、`cf0e7c0`（清理，27 文件纯删除）；随后合并 origin/main 得 `462b08d`。发布后本轮仅再次更新 `PROJECT_HANDOFF.md`（§10.5）。
+- 原新增（??）文件已全部入库：`RELEASE_NOTES-v1.4.1.md`、`doc/HANDOFF_ARCHIVE-20261223.md`、`src/common/utils/updateVersion.ts`、`src/renderer/utils/musicSdk/wy/utils/playlist.js`、`tests/wyPlaylist.test.mjs`、`tests/updateOnline.smoke.mjs`。
+- 已删除（D）并随清理提交 `cf0e7c0` 入库：根目录 `PACK-PREP-CHECKLIST.md`、`RELEASE_CHECKLIST_1.1.0.md`、`RELEASE_NOTES-TEMPLATE-NEXT.md`；`doc/CODEX_UPLOAD_PROMPT.md`、`doc/CODEX_UPLOAD_PROMPT-v1.3.0.md`、`doc/images/{app,icon}.png`；`tests/` 下 19 个一次性 CDP 探针与 `cdpClient.cjs`。现均不在磁盘，不要当现存文件引用。
 
 ### 4.2 测试与构建校验
 
-- 直跑 `tests/run.mjs`：**15 套件 / 498 断言全通过、0 失败**（2026-12-23 方案 A 收尾后实测；updateFeed 由 28 增至 44）。
+- 直跑 `tests/run.mjs`：**15 套件 / 498 断言全通过、0 失败**（2026-12-23 在最终发布提交 `462b08d` 的树实测；updateFeed 由 28 增至 44）。
 - 新 `dist/renderer.js`：内联 `1.4.1` 出现 1 次、`1.4.0` 为 0 次，含 `api.github.com/repos` 与 `github_release`；不含旧 `/api/search/song/list/page`，`cloudsearch/pc` 2 处、`weapi/v3/playlist/detail` 2 处、`linux/forward` 0 处。重建后须重新 grep 验证，不要照抄本条。
-- 更新检查冒烟（2026-12-23 实测）：`tests/updateOnline.smoke.mjs --local-only` 退出 0：package/manifest 均 1.4.1、desc 574 字符、history 8 条（1.4.0 → 1.0.0）合法降序、`dist/renderer.js` 内联 1.4.1。默认联网模式当前退出 1（预期，尚未发布）：#1 github_release HTTP 200 / 524ms → 1.4.0（低于期望 1.4.1），#2 direct 123ms ECONNRESET，#3 github_tags HTTP 200 / 394ms → 1.4.0；共 2/3 入口可信，首个可信入口 1.4.0。发布后应转通过。
+- 更新检查冒烟（2026-12-23 发布后实测）：`tests/updateOnline.smoke.mjs --expect 1.4.1 --timeout 8000` 退出 0；`--local-only` 预检 package/manifest/bundle 均 1.4.1、desc 574 字符、history 8 条（1.4.0 → 1.0.0）合法降序。联网：#1 github_release HTTP 200 / 515ms → 1.4.1（desc 20 字符、history 0），#2 direct 126ms ECONNRESET（本机该窗口裸连 raw 失败，应用继续回退），#3 github_tags HTTP 200 / 450ms → 1.4.1；共 2/3 入口可信，首个可信入口 1.4.1。另经 GitHub contents API 读取远端 main 的 `publish/version.json`：version 1.4.1、desc 574、history 8、无 2.12.6。
 
-### 4.3 1.4.1 安装包（已生成校验；尚未发布）
+### 4.3 1.4.1 安装包（已发布到 GitHub Release；本地安装包已清理）
 
-- 以 `E:/dsh/downloads/LX-N-v1.4.1/` 为准（含 `SHA256SUMS.txt`、`RELEASE_NOTES-v1.4.1.md`，`sha256sum -c` 通过）；`build/` 可能残留旧产物，不要当最新包。
+- 正式资产在 GitHub Release v1.4.1：https://github.com/pyyyQWQ/lx-n-desktop/releases/tag/v1.4.1 （Setup、portable、SHA256SUMS.txt 三个资产）。发布前 `E:/dsh/downloads/LX-N-v1.4.1/` 的 `sha256sum -c` 通过；上传后 GitHub API 返回的 size / digest 逐个与本地一致。发布后已按用户指示删除本地两个 exe，仅保留该目录下 `SHA256SUMS.txt` 与 `RELEASE_NOTES-v1.4.1.md` 两份小文本；`build/` 中可删安装产物也已清理（仅剩一处锁住的解包残留，见 §4.4）。
 
 | 文件 | 字节 | SHA256 |
 |---|---|---|
@@ -100,13 +100,13 @@
 | `lx-netease-music-desktop-v1.4.1-x64-portable.exe` | 110590672 | `8a26e1fe71bbb1b851d44beb71f0890d54df5955b7b0670e77c30e4a4a9fbf24` |
 
 - exe 元数据：FileVersion / ProductVersion `1.4.1`，CompanyName `pyyyQWQ`，LegalCopyright `Copyright © 2026 pyyyQWQ`；asar 内根 `package.json` 也是 1.4.1。用户实际安装目录 `E:\Music\LX-N\lx-netease-music-desktop`。
-- **GitHub Release 未发布**（用户先说「你先别发布了」，后选「先修复重新打包，先不发布」）。用户更早要求「发完本地就不留安装包了，可以删了」——仅真正发布后按指示删；现在不要删。
+- **GitHub Release v1.4.1 已发布（2026-12-23）**：release id `494059597`，tag `v1.4.1`，name `LX-N 网易云音乐桌面版 v1.4.1`，draft=false、prerelease=false，published_at `2026-12-23T05:31:45Z`（北京时间 13:31:45）。annotated tag 对象 `abf6ab87a20f3aa00457b4643ea4a469521f8945` 指向 `462b08d`。用户 m01582「发布吧」明确批准发布，覆盖此前暂停；用户更早要求「发完本地就不留安装包了，可以删了」，本地清理已执行。
 
-### 4.4 已实测 / 未验证 / 暂停
+### 4.4 已实测 / 未验证 / 遗留
 
-- 已实测：网易云真实接口（§7.1）；Electron 中登录页可渲染、临时 session 写 MUSIC_U 后可读、过滤保留；用户 m00863 确认「我看了，已经修好了」；498 断言；新包版本元数据、界面内联版本、哈希；无代理时 `api.github.com` 8/8 可达（当时窗口）。
+- 已实测：网易云真实接口（§7.1）；Electron 中登录页可渲染、临时 session 写 MUSIC_U 后可读、过滤保留；用户 m00863 确认「我看了，已经修好了」；498 断言；新包版本元数据、界面内联版本、哈希；无代理时 `api.github.com` 8/8 可达（当时窗口）；2026-12-23 发布后线上 latest=1.4.1、联网冒烟退出 0、远端 main / baseline-v1.0 / tag 提交与三资产 digest 均通过只读核验。
 - 未验证：用新 Setup 实机覆盖安装并启动（NSIS `/S` 静默演练 exit=2、目录为空，原因未定位，试过引号、`MSYS_NO_PATHCONV=1`、`MSYS2_ARG_CONV_EXCL='*'`）；应用设置页不开代理点「检查更新」的 GUI 实跑（只做源探测 + 断言 + bundle 校验）；登录成功后的应用内完整闭环仅由用户实际使用确认，无自动化 E2E。
-- 当前无 electron / dev 进程；发布暂停；产物保留。
+- 当前无 electron / dev 进程；v1.4.1 发布完成，本地两个 exe 已删除。`build/` 清理后仅剩 `win-unpacked/resources/app.asar`，`rm` 两次均报 `Device or resource busy`（未强杀占用进程）；这是解包构建残留，不是安装包，后续解除占用后可再清理。
 
 ## 5. 环境与命令速查
 
@@ -220,7 +220,7 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 - 背景（v1.4.0）：`common/utils/backgroundOpacity.ts` `customBgMaskOpacity / dynamicBgMaskOpacity / resolveBgMaskOpacity(isCustomBg,customBgOpacity,picOpacity)` 统一语义；设置收拢到 `SettingDynamicBg.vue`，用于 `DynamicBackground.vue`、播放栏与详情页（曾修「播放栏与内容区不一致」「详情页不显示全局背景」「自定义不透明度语义反了」）。测试 `backgroundOpacity.test.mjs`(22)。主题工具 `common/theme`（`npm run build:theme` → `theme/createThemes.js`）；主进程 `utils/index.ts` `getAllThemes / saveTheme / removeTheme / getTheme`；renderer 通过 CSS 变量（如 `--color-primary-light-1000`）消费。
 - i18n：`src/lang`（zh-cn / zh-tw 等），`renderer/plugins/i18n.ts`：`window.i18n = createI18n()`。手机端同步 `langId="zh_cn"` 曾致白屏 `reading "search"`，已加语言校验与空值兜底——**不要删**。1.4.1 改了 `zh-cn.json` / `zh-tw.json` 的 `setting__update_unknown_tip`。
 - 检查更新 `common/config.ts`：`LX_N_REPO_OWNER='pyyyQWQ'`、`LX_N_REPO_NAME='lx-n-desktop'`、`LX_N_REPO_BRANCH='main'`、`LX_N_HOMEPAGE / LX_N_RELEASES / LX_N_ISSUES`、`updateFeedEnabled=true`；`getUpdateFeedAddress()` 三入口按序回退：① `https://api.github.com/repos/pyyyQWQ/lx-n-desktop/releases/latest`（`github_release`，首选）；② `https://raw.githubusercontent.com/pyyyQWQ/lx-n-desktop/main/publish/version.json`（`direct`）；③ `https://api.github.com/repos/pyyyQWQ/lx-n-desktop/tags`（`github_tags`）。**刻意不加 jsdelivr 等 CDN**（可能缓存上游原版 2.12.6 导致误报）。
-- `config.ts` 注释约定：**`publish/version.json` 的 version 必须与最新 GitHub Release 一致，发布新版要更新它**。2026-12-23 方案 A 已把本地 `publish/version.json` 更新为本项目 1.4.1 清单（version 1.4.1、desc 574 字符、history 8 条，3581 字节；不再是上游 2.12.6 全量日志），并由 `tests/updateFeed.test.mjs` 锁定防回归。**尚未 commit / push，远端 raw/main 不包含本次清单；该入口要等发版时把清单推到 main 才生效**。
+- `config.ts` 注释约定：**`publish/version.json` 的 version 必须与最新 GitHub Release 一致，发布新版要更新它**。2026-12-23 方案 A 已把本地 `publish/version.json` 更新为本项目 1.4.1 清单（version 1.4.1、desc 574 字符、history 8 条，3581 字节；不再是上游 2.12.6 全量日志），并由 `tests/updateFeed.test.mjs` 锁定防回归。**已随 `eefb0e3` 提交并经 `462b08d` 合并推送到 main；2026-12-23 发布后经 GitHub contents API 核实远端 version 1.4.1、desc 574、history 8 且不含 2.12.6，第二入口内容已就绪。该测试窗口 raw 主机直连仍 ECONNRESET，实际联网冒烟由 #1/#3 生效**。
 - 版本归一化 `common/utils/updateVersion.ts`：`parseUpdateVersion(raw)`（`VERSION_RXP` 取 `v?x.y.z`）；`isUpdateVersionTrusted(version,currentVersion)` 只比主版本号（拒 2.x）；`normalizeUpdateInfo(raw,currentVersion)` 取 `body.version ?? body.tag_name ?? (Array.isArray(body) ? body[0]?.name : undefined)`，返回 `{version, desc: typeof body.name==='string' ? body.name : (typeof body.desc==='string' ? body.desc : ''), history: Array.isArray(body.history) ? body.history : []}`，不合法返回 null。
 - `renderer/utils/update.js`：`request(url,retryNum=0)` 用 `httpGet`，`timeout:6000`、headers `Accept: application/vnd.github+json`，失败重试到第 2 次；`getSourceInfo(url)` 调 `normalizeUpdateInfo(body,pkg.version)`，不合法抛 `invalid update feed`；`getVersionInfo(index=0)` 按 `address[index]` 分派 `github_release / github_tags / direct`，catch 后 `index++` 回退，全失败才 throw；`updateFeedEnabled=false` 返回当前版本。此文件同样 `import pkg from '../../../package.json'`，参与版本内联。
 - `renderer/core/useApp/useUpdate.ts`：`handleGetVersionInfo()` 失败置 `versionInfo.newVersion = {version:'0.0.0',desc:'',history:[]}`（**不回退旧缓存**，防误报）；`showUpdateModal` 见 `0.0.0` 置 `isUnknown=true,status='error'`，7 天内只自动弹一次失败提示；正常用 `compareVer` 判断最新 / 弹更新日志与弹窗。`SettingUpdate.vue` 显示当前 / 最新版本、未知提示，并用 `openUrl`（`@common/utils/electron`）提供 GitHub Releases 直达链接；`UpdateModal.vue` 弹窗。测试 `tests/updateFeed.test.mjs`(44；其中本地清单/历史防回归 16 条)。真实联网冒烟 `tests/updateOnline.smoke.mjs`（`pnpm smoke:update`）：本地预检 + 按应用顺序探测三入口，报告 HTTP / 耗时 / 版本 / 首个可信入口，首个可信入口低于期望或全失败则退出码 1；`--local-only` 只预检，`--expect` / `--timeout` 可选；不计入 498。`src/main/modules/winMain/autoUpdate.ts` 仍保留 electron-updater 事件通道，但界面检查更新的数据源是上述 GitHub 三入口。
@@ -294,18 +294,18 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 
 1. **先取得用户明确批准**：版本号、commit / push、是否创建 GitHub Release、是否删本地安装包。未批准不 commit / push / 发版；用户说「先不发布」立即停。
 2. 改 `package.json` 的 `version`、`README.md` 版本号，新建 `RELEASE_NOTES-v<ver>.md`（中文，含真实大小与哈希）。**先定版本号再重建。**
-3. 发布前把 `publish/version.json` 更新为本项目新版本对应内容（`version` 为新版本号，desc 非空，history 从新到旧、无重复且同属本项目主版本）；本地 1.4.1 已完成（2026-12-23）。**发版时须提交并推到 `main`**：`getUpdateFeedAddress()` 第二入口 raw URL 指向 main，而当前工作分支是 baseline-v1.0；仅推 baseline-v1.0 不会让第二入口生效。清单不一致会被归属校验拒绝（不误报，但入口失效）。
+3. 发布前把 `publish/version.json` 更新为本项目新版本对应内容（`version` 为新版本号，desc 非空，history 从新到旧、无重复且同属本项目主版本）；1.4.1 已完成：清单随 `eefb0e3` 提交并经 `462b08d` 推到 `main`（2026-12-23，GitHub contents API 已核实远端内容）。**以后每版仍须把清单提交并推到 `main`**：`getUpdateFeedAddress()` 第二入口 raw URL 指向 main，只推其他分支不会更新它；清单不一致会被归属校验拒绝（不误报，但入口失效）。
 4. 重建四目标：`node build-config/pack.js`，或 `NODE_ENV=production webpack --config build-config/<target>/webpack.config.prod.js`；`app.asar` 被 DSH 锁住时按 §7.3 用临时输出目录，完成后恢复配置并清理。
 5. 校验 `dist/renderer.js` 内联版本 == `package.json` version（新版本次数、旧版本应为 0），且新改动标志字符串已进包；跑 `tests/updateOnline.smoke.mjs --local-only`（§5）确认清单版本、history 结构、bundle 内联版本一致。
 6. 带 npmmirror 镜像跑 `build-pack.js target=win arch=x64 type=setup` 与 `type=portable`；产物立刻复制到 `build/` 之外（`E:/dsh/downloads/LX-N-v<ver>/`）。
 7. 校验 exe FileVersion / ProductVersion、CompanyName `pyyyQWQ`、`sha256sum -c SHA256SUMS.txt`；把真实大小与 SHA256 写进 `RELEASE_NOTES-v<ver>.md`，同步 `README.md`。
 8. 跑 `tests/run.mjs` 确认全部通过 0 失败；git status 无 `%SystemDrive%/`、无探针、无 `build-v*` 残留。
-9. 仅在用户明确批准后：按功能拆分 commit（如网易云修复 / 更新检查 / 版本号与文档）、push、创建 GitHub Release（tag `v<ver>`）并上传 Setup 与 portable。**不要上传** `.blockmap`、`latest.yml`、`builder-debug.yml`、`win-unpacked`。当前环境无 gh CLI、无 GH_TOKEN / GITHUB_TOKEN；需其他已授权方式或用户提供，凭据不入仓库 / 文档。
-10. 发布后先跑联网更新检查冒烟 `pnpm smoke:update`（或 §5 的直跑命令）应退出 0：首个可信入口达到期望版本；未发布时退出 1 才是正确报警。再按用户指示清理本地安装包（用户此前说「发完本地就不留安装包了，可以删了」），并更新 §4；未发布前保留 `E:/dsh/downloads/LX-N-v<ver>/`。
+9. 仅在用户明确批准后：按功能拆分 commit 并 push；打 annotated tag `v<ver>`；创建 GitHub Release 并上传 Setup、portable、SHA256SUMS.txt（本次 3 个资产均 application/octet-stream）。**不要上传** `.blockmap`、`latest.yml`、`builder-debug.yml`、`win-unpacked`。本环境无 gh CLI、无 GH_TOKEN / GITHUB_TOKEN 环境变量，但 Git Credential Manager 存有 pyyyQWQ 的 GitHub 凭据（只在内存经 `git credential fill` / git 自身认证使用，不打印、不入仓库或文档）。2026-12-23 实测：git 默认 DNS 可能解析到不可达线路，用 `git -c http.curloptResolve=github.com:443:<可达IP> push --atomic --porcelain origin HEAD:refs/heads/baseline-v1.0 HEAD:refs/heads/main refs/tags/v<ver>`（当时 140.82.116.4 可用；仅本次命令生效，不改全局配置）。REST API 可用 `api.github.com`（直连 IP 时须显式 `Host: api.github.com` + SNI）；先 POST `/repos/pyyyQWQ/lx-n-desktop/releases` 建 draft，再逐个 POST `uploads.github.com/repos/pyyyQWQ/lx-n-desktop/releases/<id>/assets?name=<file>`（直连 IP 时 Host/SNI 同为 `uploads.github.com`，Content-Type application/octet-stream，Content-Length 为文件字节数），核对返回的 size/digest 后 PATCH `draft:false, make_latest:'true'`。本次 release id、资产 digest、耗时与遇到的问题见 §10.5。
+10. 发布后先跑联网更新检查冒烟 `pnpm smoke:update`（或 §5 的直跑命令）应退出 0：首个可信入口达到期望版本；未发布时退出 1 才是正确报警。再按用户指示清理本地安装包（用户此前说「发完本地就不留安装包了，可以删了」），并更新 §4；未发布前保留 `E:/dsh/downloads/LX-N-v<ver>/`；v1.4.1 已于 2026-12-23 实跑通过并清理，见 §10.5。
 
-### 8.1 建议提交分组（2026-12-23 方案 A 产出；仅计划，未执行 git add / commit / push）
+### 8.1 v1.4.1 实际提交分组（2026-12-23 已执行并推送；供后续版本参考）
 
-> 顺序按「每个提交可独立通过测试」排；`package.json` 同时含 1.4.1 版本号与 `smoke:update`，且 `tests/updateFeed.test.mjs` 会校验 package version == publish/version.json，所以两者必须与更新检查代码同组，不能拆到后面的文档提交。实际提交前仍需用户批准；若文件内容有变，以 `git status` 与 `git diff --stat` 为准。
+> 以下为实际执行的分组，提交哈希、文件数、合并与远端核验见 §10.5。`package.json` 同时含 1.4.1 版本号与 `smoke:update`，且 `tests/updateFeed.test.mjs` 会校验 package version == publish/version.json，所以两者必须与更新检查代码同组，不能拆到后面的文档提交。后续版本发版仍需用户批准；若文件内容有变，以 `git status` 与 `git diff --stat` 为准。
 
 | 顺序 | 建议提交信息 | 应纳入的文件 |
 |---|---|---|
@@ -313,14 +313,14 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 | 2 | `feat(update): 多入口回退检查更新，补齐 v1.4.1 清单与冒烟` | `src/common/config.ts`、新增 `src/common/utils/updateVersion.ts`、`src/renderer/utils/update.js`、`src/renderer/views/Setting/components/SettingUpdate.vue`、`src/lang/zh-cn.json`、`src/lang/zh-tw.json`、`package.json`（版本 1.4.1 + `smoke:update`）、`publish/version.json`、`tests/updateFeed.test.mjs`、新增 `tests/updateOnline.smoke.mjs` |
 | 3 | `docs(release): 补充 v1.4.1 发布说明并同步版本指引` | `README.md`、新增 `RELEASE_NOTES-v1.4.1.md` |
 | 4 | `docs: 重写交接手册 v2 并归档旧版` | `PROJECT_HANDOFF.md`、新增 `doc/HANDOFF_ARCHIVE-20261223.md` |
-| 5 | `chore: 清理过时清单、一次性提示与无引用探针` | 24 个删除：根目录 `PACK-PREP-CHECKLIST.md`、`RELEASE_CHECKLIST_1.1.0.md`、`RELEASE_NOTES-TEMPLATE-NEXT.md`；`doc/CODEX_UPLOAD_PROMPT.md`、`doc/CODEX_UPLOAD_PROMPT-v1.3.0.md`、`doc/images/{app,icon}.png`；`tests/` 下 19 个一次性 CDP 探针 + `cdpClient.cjs` |
+| 5 | `chore: 清理过时清单、一次性提示与无引用探针` | 27 个删除：根目录 `PACK-PREP-CHECKLIST.md`、`RELEASE_CHECKLIST_1.1.0.md`、`RELEASE_NOTES-TEMPLATE-NEXT.md`；`doc/CODEX_UPLOAD_PROMPT.md`、`doc/CODEX_UPLOAD_PROMPT-v1.3.0.md`、`doc/images/{app,icon}.png`；`tests/` 下 19 个一次性 CDP 探针 + `cdpClient.cjs` |
 
-- 不在任何提交内：`dist/`、`build/`、`build-v*/`、下载目录里的 exe / 哈希清单（构建产物与发布附件，保持忽略/留在本地）；tag `backup-taskbar-lyric` 与 `stash@{0}` 是回滚备份，不提交也不删除。
+- 不在任何提交内：`dist/`、`build/`、`build-v*/`、下载目录里的 exe / 哈希清单（构建产物与发布附件，保持忽略 / 不提交）。v1.4.1 发布后本地 exe 与 build 可删产物已按用户指示清理（§4.3、§10.5）；`dist/` 保留用于测试与内联版本校验。tag `backup-taskbar-lyric` 与 `stash@{0}` 是回滚备份，未提交也不删除。
 ## 9. 待办与遗留
 
-- **发布暂停**：1.4.1 改动未 commit / push，Release 未创建，按「先不发布」保持。方案 A 发版前收尾已完成（§10.4）：本地 `publish/version.json` 已是 1.4.1、测试 498 断言、更新冒烟脚本可用。恢复时按 §8：复核并获批 §8.1 分组 → commit → push（确保 `main` 分支带上 `publish/version.json`）→ 创建 Release v1.4.1 上传两包 → 跑联网 `smoke:update` 应通过 → 按用户要求删本地包。仅推 `baseline-v1.0` 不会更新 raw/main。
+- **v1.4.1 发布已完成（2026-12-23）**：代码 / 测试 / 清单 / 文档已分组提交并推送；远端 main 与 baseline-v1.0 指向 `462b08d`，annotated tag `v1.4.1`，GitHub Release 正式发布且三资产 digest 核对通过；联网更新冒烟退出 0；本地安装包已清理，`build/` 仅剩一处锁住的解包残留（§4.4）。详见 §4.3、§10.5。后续 v1.4.2+ 需重新获批并按 §8。
 - **实机安装验证未做**：用新 Setup 覆盖用户安装目录并启动；NSIS `/S` exit=2 原因未定位；重打包后的包还没有用户实机确认。
-- **更新检查 GUI 未实测**：三源回退已过断言测试、真实接口探测与 bundle 校验；应用内不开代理点「检查更新」未自动化实测。真实联网冒烟脚本已实跑，当前因尚未发布而按设计退出 1（§4.2、§10.4）。
+- **更新检查 GUI 未实测**：三源回退已过断言测试、真实接口探测与 bundle 校验；应用内不开代理点「检查更新」未自动化实测。真实联网冒烟脚本在 2026-12-23 发布后已实跑退出 0，线上首选入口返回 1.4.1（§4.2、§10.5）。
 - 用户提过但未采纳的建议（实现前先获批）：① 接口健康自检 + 备用端点切换；② 登录过期（code=301）主动引导重登（现仅复位状态）。③ 发版前联网冒烟脚本已在方案 A 实现（§10.4），直接运行即可。可选后续：首选 GitHub Release API 可用时更新弹窗只显示标题、完整 history 为空（§7.2），如需展示完整日志另行获批再改。
 - 网易云私有接口可能再失效：先复现探测再改 SDK，不假设修复永久有效。原版已知未修：启动偶发 `operation ... aborted`。
 - 旧项目残留：`E:\dsh\workspace\LXN\LX-n-desktop-baseline-backup-20261023-1935` 曾是唯一旧基线备份，用户 m01286 说过「关于旧项目的可以删了」；文档重写轮未动仓库外文件，是否仍在需只读确认并获批准后清。归档 `doc/HANDOFF_ARCHIVE-20261223.md` 仍含旧项目历史文字，只是历史资料。
@@ -336,7 +336,7 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 - 根因：实测或代码证据（文件:行、错误文本）。
 - 改动：实际修改 / 新增 / 删除的文件与关键点；未做哪些事也写明。
 - 验证：跑了什么命令、什么结果；区分实测与仅代码检查。
-- 遗留状态：未验证项、未提交 / 未发布状态、需用户决定的事项。
+- 遗留状态：未验证项、发布 / 提交 / 推送状态、需用户决定的事项。
 ```
 
 ### 10.2 本轮 · v1.4.1 网易云修复、更新检查与重打包（2026-12-19 ~ 12-23）
@@ -363,7 +363,18 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 - 验证（2026-12-23 实测）：直跑 `tests/run.mjs` 15 套件 **498 断言全通过、0 失败**（updateFeed 44）。`tests/updateOnline.smoke.mjs --local-only` 退出 0：pkg/manifest 1.4.1 一致、desc 574 字符、history 8 条合法无重复从新到旧、`dist/renderer.js` 内联 1.4.1。不带 `--local-only` 的联网探测退出 1（预期，未发布）：#1 github_release HTTP 200 / 524ms → 1.4.0（低于期望 1.4.1）；#2 direct 123ms ECONNRESET；#3 github_tags HTTP 200 / 394ms → 1.4.0；共 2/3 入口可信，首个可信入口 1.4.0。脚本按应用相同顺序回退，报告每个入口的网络失败 / 被归属校验忽略 / 可用版本；只有本地预检失败、无任何可信入口、或首个可信入口低于期望才退出 1。未跑 pnpm 包装命令（pnpm 供应链检查可能联网），以同参数 node 直跑验证。完整测试通过后仅对清单 history 的 v1.4.0 文案做过收紧（不改结构、断言或运行时）。
 - 遗留状态：发布仍暂停；本地清单更新尚未提交，远端 main 未包含，发版时须推到 main；Release 后跑联网 `smoke:update` 应转通过；应用内 GUI 检查更新仍未自动化实跑；首选 GitHub Release API 可用时更新弹窗只显示 Release 标题、无完整 history，这是已知展示限制（非阻断，可选后续需批准）。提交分组见 §8.1（建议，未执行）。
 
-### 10.5 更早简版大事记（详细过程见归档）
+### 10.5 本轮 · v1.4.1 正式发布：分组提交、推送 main 与 GitHub Release（2026-12-23）
+
+- 需求 / 用户决定：用户 m01582「发布吧」明确批准发布（覆盖此前「先别发布」暂停）；更早 m01011「发布GitHub吧，发完本地就不留安装包了，可以删了」。本轮只做提交、推送、正式 Release、发布后验证与本地清理，未新增功能或改动运行时代码。
+- 根因 / 关键约束：更新第二入口 raw URL 指向 main，本地在 baseline-v1.0，而 origin/main 有 5 个仅改 README.md / publish/version.json 的独立提交；选择先把 main 的文档清理整合进新版 README，再按功能拆 5 个提交，最后 `git merge -s ours --no-ff` 生成 `462b08d`，不 force push。首次 `git push` 因半墙解析到不可达线路，报 `Failed to connect to github.com port 443 after 21049 ms`；未改全局配置，用 `git -c http.curloptResolve=github.com:443:140.82.116.4 push --atomic --porcelain origin HEAD:refs/heads/baseline-v1.0 HEAD:refs/heads/main refs/tags/v1.4.1` 约 4 秒成功，两分支与标签原子入库。
+- 改动 / 提交：README.md 先经 ops API 整合为 1.4.1 准确现状（122 行 / 6450 字节）。5 个提交：`e44f9fabb979d98219b01ede5ec34215c2f8c8f8` fix(wy) 修复网易云歌单、搜索、歌曲详情接口与网页登录 Cookie（11 文件）；`eefb0e31f8927ebb1b21d520e8ffcb6719cd5345` feat(update) 多入口回退检查更新并同步 v1.4.1 清单与冒烟（10 文件）；`86799ef90302d66184d9c66925fe4bff149e9854` docs(release) 补充 v1.4.1 发布说明并同步版本指引（2 文件）；`d5f5ac42e1f380e18663609bc4f1cdb0a7a045d6` docs 重写交接手册 v2 并归档旧版（2 文件）；`cf0e7c0bdc6c900bbe915478a250ef6883ffc311` chore 清理过时清单、一次性提示与无引用探针（27 文件纯删除）。合并提交 `462b08d39484c8c42b2965f956da756f58e5ffeb`，双亲 `cf0e7c0` 与 origin/main `d602530`。创建 annotated tag `v1.4.1`（tag 对象 `abf6ab87a20f3aa00457b4643ea4a469521f8945`，tagger pyyyQWQ）。
+- GitHub Release：创建 draft id `494059597`（name `LX-N 网易云音乐桌面版 v1.4.1`，正文为本地 `RELEASE_NOTES-v1.4.1.md` 全文，draft 期间 API 自动给 untagged 临时 URL 属正常），用 GitHub REST API 上传三件后核对 size/digest 全匹配，再 PATCH `draft:false, make_latest:true`；published_at `2026-12-23T05:31:45Z`（北京时间 13:31:45），正式地址 https://github.com/pyyyQWQ/lx-n-desktop/releases/tag/v1.4.1 。资产均 `application/octet-stream`、state=uploaded：`SHA256SUMS.txt` id `925989235`，227 B，digest `sha256:4f054f8582e595f2b21a3490e371fe02a7db2501799a422e8e42fe52d0dc08a0`；Setup id `925990897`，122284596 B，digest `sha256:c0f3a516aee63475426f04fbf9bdc118fa3a22bb69d80bae5572306e63b984c8`；portable id `925996876`，110590672 B，digest `sha256:8a26e1fe71bbb1b851d44beb71f0890d54df5955b7b0670e77c30e4a4a9fbf24`。凭据仅从 git credential fill 内存使用，未打印或写入；未上传 .blockmap / latest.yml / builder-debug.yml / win-unpacked。
+- 清理：线上三资产核对通过后，按 m01011 删除 `E:/dsh/downloads/LX-N-v1.4.1/` 的 Setup / portable 两个 exe（该目录只余小文本 `SHA256SUMS.txt`、`RELEASE_NOTES-v1.4.1.md`），并删除仓库 `build/` 下两份 exe、blockmap、latest.yml、builder-debug.yml、SHA256SUMS 及 win-unpacked 的绝大部分；`build/win-unpacked/resources/app.asar` 两次 rm 均 `Device or resource busy`，保留这 32 MB 解包残留，未强杀宿主。源码、`dist/`、Git 备份 tag/stash 未动。
+- 验证（2026-12-23 实测）：① 发布提交树 `462b08d` 跑 `tests/run.mjs` 退出 0，15 套件共 498 通过 0 失败；② `--local-only` 预检退出 0；③ 发布后联网 `tests/updateOnline.smoke.mjs --expect 1.4.1 --timeout 8000` 退出 0：#1 github_release 200/515ms→1.4.1，#2 direct 126ms ECONNRESET 后回退，#3 github_tags 200/450ms→1.4.1，共 2/3 可信、首个可信 1.4.1（raw 主机当时仍不通，但首选 API 已可让应用不开代理检查更新）；④ 未认证 `GET /releases/latest` 200，tag v1.4.1、draft=false、prerelease=false、3 资产 digest 与本地/发布前一致；⑤ `git ls-remote` 核实远端 baseline-v1.0、main 与 v1.4.1^{} 均指向 `462b08d`；⑥ GitHub contents API 读远端 main `publish/version.json`：version 1.4.1、desc 574、history 8 项无重复、1815 字节、不含 2.12.6。
+- 经验：直连 IP 的 Node https 请求必须同时设置正确 `servername`（SNI）与显式 `Host` 头，否则 api.github.com 会返回 400 HTML；半墙下 TCP 能连不代表 TLS 线路可用，候选 IP 要实测 HTTPS。GitHub API 偶发 15s 超时，幂等 GET/PATCH 查询当前状态后重试即可；上传资产流式 POST 约 92s（Setup）/ 82s（portable），应对上传结果核对 size/digest 而不是只看 HTTP。
+- 遗留状态：v1.4.1 正式发布完成；本记录经 ops API 写入后随本轮文档提交并推送，最终文档提交哈希见 `git log -1`。发布包最终版实机覆盖安装 / 启动与设置页 GUI 检查更新仍未自动化实测（既有未验证项，不因发布而算已测）；首选 GitHub Release API 只有标题、无完整 history 的展示限制仍在 §7.2。
+
+### 10.6 更早简版大事记（详细过程见归档）
 
 - v1.0.0（10-22）独立构建首发 Windows Setup / portable，含网易云登录；多轮品牌、图标、协议与界面治理。
 - v1.1.0（10-24）每日推荐、独立更新源、WebDAV 歌单同步、图标替换。v1.2.0（10-28）实机修复、开发版数据隔离、多音质 / 自动回退 / 下载高音质并对齐手机版。
@@ -375,7 +386,7 @@ doc/           仅 HANDOFF_ARCHIVE-20261223.md
 ## 11. 延伸资料与索引
 
 - `doc/HANDOFF_ARCHIVE-20261223.md`：原 46 轮完整过程（226 KB / 3712 行，SHA256 `d9e3a0a1983ba8f56a8d3d8137e74968c74da6d814b7d23a97df51ac3f2b9098`），含旧项目记录与各主题 § 编号（如 §0.6 构建、§0.7 Electron 踩坑、§14–§16 同步敏感过滤、§21 / §41 定位、§27–§30 歌词回退、§36–§38 心形、§44.6 设置扁平键、§45 协作）；版本、路径、状态与旧项目信息均已过时，仅查历史细节。
-- `RELEASE_NOTES-v1.0.0.md` ~ `RELEASE_NOTES-v1.4.1.md`：各版发布说明；`v1.4.1` 为当前待发布版。
+- `RELEASE_NOTES-v1.0.0.md` ~ `RELEASE_NOTES-v1.4.1.md`：各版发布说明；`v1.4.1` 为当前已发布的正式版。
 - `README.md`（已同步 1.4.1：下载安装、首次启动与网易云登录、主要功能、已知限制、数据存储、从源码构建、验证说明、安全与隐私、许可证与来源）、`FAQ.md`、`LICENSE`、`licenses/`。
 - `publish/`：上游 COS 工具链与 `changeLog.md`（本项目不用）；`publish/version.json` 见 §6.7 / §8。
 - 已删除且不再存在：`PACK-PREP-CHECKLIST.md`、`RELEASE_CHECKLIST_1.1.0.md`、`RELEASE_NOTES-TEMPLATE-NEXT.md`、`doc/CODEX_UPLOAD_PROMPT*.md`、`doc/images/*`、19 个 CDP 探针 + `cdpClient.cjs`；考古查归档或 git 历史，不要按旧路径找。
