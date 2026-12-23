@@ -3,7 +3,9 @@
 // https://github.com/Binaryify/NeteaseCloudMusicApi/blob/master/module/top_playlist.js
 // https://github.com/Binaryify/NeteaseCloudMusicApi/blob/master/module/playlist_detail.js
 
-import { weapi, linuxapi } from './utils/crypto'
+import { weapi } from './utils/crypto'
+import { appSetting } from '@renderer/store/setting'
+import { getCsrfFromCookie, isCompletePlaylistDetail } from './utils/playlist'
 import { httpFetch } from '../../request'
 import { formatPlayTime, sizeFormate, dateFormat, formatPlayCount } from '../../index'
 import musicDetailApi from './musicDetail'
@@ -68,42 +70,42 @@ export default {
   async getListDetail(rawId, page, tryNum = 0) { // 获取歌曲列表内的音乐
     if (tryNum > 2) return Promise.reject(new Error('try max num'))
 
-    const { id, cookie } = await this.getListId(rawId)
-    if (cookie) this.cookie = cookie
+    const { id, cookie: listToken } = await this.getListId(rawId)
+    // 分享链接附带的 ### token 只对本次请求生效，不能污染其他歌单的登录态。
+    // 普通歌单不显式传 Cookie，由 request.js 按官方域名安全注入当前登录 Cookie。
+    const cookie = listToken || appSetting['common.wy_cookie'] || ''
+    const headers = {
+      'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36',
+    }
+    if (listToken) headers.Cookie = listToken
 
-    const requestObj_listDetail = httpFetch('https://music.163.com/api/linux/forward', {
+    const requestObj_listDetail = httpFetch('https://music.163.com/weapi/v3/playlist/detail', {
       method: 'post',
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.90 Safari/537.36',
-        Cookie: this.cookie,
-      },
-      form: linuxapi({
-        method: 'POST',
-        url: 'https://music.163.com/api/v3/playlist/detail',
-        params: {
-          id,
-          n: this.limit_song,
-          s: 8,
-        },
+      headers,
+      form: weapi({
+        id,
+        n: this.limit_song,
+        s: 8,
+        csrf_token: getCsrfFromCookie(cookie),
       }),
     })
-    const { statusCode, body } = await requestObj_listDetail.promise
-    if (statusCode !== 200 || body.code !== this.successCode) return this.getListDetail(id, page, ++tryNum)
-    let limit = 1000
-    let rangeStart = (page - 1) * limit
-    // console.log(body)
+    const { body, statusCode } = await requestObj_listDetail.promise
+    if (statusCode !== 200 || body?.code !== this.successCode) return this.getListDetail(rawId, page, ++tryNum)
+    const limit = 1000
+    const rangeStart = (page - 1) * limit
     let list
-    if (body.playlist.trackIds.length == body.privileges.length) {
+    if (isCompletePlaylistDetail(body)) {
       list = this.filterListDetail(body)
     } else {
       try {
-        list = (await musicDetailApi.getList(body.playlist.trackIds.slice(rangeStart, limit * page).map(trackId => trackId.id))).list
+        const ids = body.playlist.trackIds.slice(rangeStart, limit * page).map(trackId => trackId.id)
+        list = (await musicDetailApi.getList(ids)).list
       } catch (err) {
         console.log(err)
         if (err.message == 'try max num') {
           throw err
         } else {
-          return this.getListDetail(id, page, ++tryNum)
+          return this.getListDetail(rawId, page, ++tryNum)
         }
       }
     }
@@ -292,7 +294,7 @@ export default {
     })
     return this._requestObj_hotTags.promise.then(({ body }) => {
       // console.log(JSON.stringify(body))
-      if (body.code !== this.successCode) return this.getTag(++tryNum)
+      if (body.code !== this.successCode) return this.getHotTag(++tryNum)
       return this.filterHotTagInfo(body.tags)
     })
   },

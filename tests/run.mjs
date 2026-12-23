@@ -8,6 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const tests = [
   'domain.test.mjs',
   'cookie.test.mjs',
+  'wyPlaylist.test.mjs',
   'accountLogic.test.mjs',
   'updateFeed.test.mjs',
   'dailyRec.test.mjs',

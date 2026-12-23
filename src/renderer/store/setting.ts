@@ -22,7 +22,12 @@ export const mergeSetting = (newSetting: Partial<LX.AppSetting>) => {
 
 export const updateSetting = window.lxData.updateSetting = (setting: Partial<LX.AppSetting>) => {
   // console.warn(setting)
-  void saveSetting(setting)
+  // 先同步更新 renderer 当前设置，避免登录校验刚通过时，后续请求仍读到旧 Cookie；
+  // 主进程保存成功后广播的 on_config_change 会再次 merge，同值覆盖无害。
+  mergeSetting(setting)
+  void saveSetting(setting).catch((error: unknown) => {
+    console.error('保存设置失败:', error)
+  })
 }
 
 /**

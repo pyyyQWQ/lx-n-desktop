@@ -1,6 +1,7 @@
 import { mainHandle } from '@common/mainIpc'
 import { NETEASE_LOGIN_EVENT_NAME } from '@common/ipcNames'
 import { openLoginWindow, closeLoginWindow, isLoginWindowOpen, getLoginCookies, buildLoginCookieString, LOGIN_PARTITION } from './main'
+import { isLoginedByCookie } from '@common/utils/neteaseCookie'
 
 /**
  * 网易云网页登录模块。
@@ -13,15 +14,14 @@ import { openLoginWindow, closeLoginWindow, isLoginWindowOpen, getLoginCookies, 
 export default () => {
   // 打开登录窗口
   mainHandle(NETEASE_LOGIN_EVENT_NAME.open, async() => {
-    // 若窗口已打开则先关闭，保证从干净状态开始
-    if (isLoginWindowOpen()) closeLoginWindow()
-    openLoginWindow()
-    return { opened: true }
+    // 已有窗口由 openLoginWindow 串行关闭、清理后再重开，避免双重清理竞态
+    const opened = await openLoginWindow()
+    return { opened }
   })
 
   // 关闭登录窗口并清理临时 session
   mainHandle(NETEASE_LOGIN_EVENT_NAME.close, async() => {
-    closeLoginWindow()
+    await closeLoginWindow()
     return { closed: true }
   })
 
@@ -29,9 +29,8 @@ export default () => {
   mainHandle(NETEASE_LOGIN_EVENT_NAME.get_cookie, async() => {
     if (!isLoginWindowOpen()) return { cookie: '', isLogined: false }
     const cookie = await getLoginCookies()
-    // 通过 getUid 语义判断是否含有登录会话：存在 MUSIC_U 才算真正登录
-    const isLogined = cookie.includes('MUSIC_U=')
-    return { cookie, isLogined }
+    // 通过 getUid 语义判断是否含有登录会话：存在非空 MUSIC_U 才算真正登录
+    return { cookie, isLogined: isLoginedByCookie(cookie) }
   })
 }
 
